@@ -1,0 +1,1 @@
+g++ main.cpp window.cpp corps.cpp -o SimulSpatiale -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -g
