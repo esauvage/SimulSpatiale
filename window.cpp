@@ -10,16 +10,19 @@ Window::~Window() {
 }
 
 void Window::Update(vector<Corps *> corps) {
-    SetTargetFPS(30);
+    // SetTargetFPS(60);
     for (auto c : corps) {
-            c->Update();
-        }
+        c->Update();
+        c->Move();
+    }
+
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);
 
         for (auto c : corps) {
             c->Update();
+            c->Move();
         }
 
         EndDrawing();

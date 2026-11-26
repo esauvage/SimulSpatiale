@@ -7,9 +7,10 @@ using namespace std;
 
 class Corps {
 public:
-    void Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, Corps *cRef);
+    void Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, vector<Corps *> *corps);
     void Update();
-    void SetVitesse();
+    void Move();
+    void SetVitesse(Corps *CorpsRef);
 
     double _x;
     double _y;
@@ -20,10 +21,12 @@ private:
 
     double G;
 
+    float dt;
+
     Color _couleur;
     string _nom;
 
-    Corps *CorpsRef;
+    vector<Corps *> *_corps;
 
     vector<double> v;
     vector<vector<int>> trajectoire;

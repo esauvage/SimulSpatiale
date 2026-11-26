@@ -5,7 +5,7 @@
 #include <ctime>
 #include <cmath>
 
-void Corps::Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, Corps *cRef) {
+void Corps::Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, vector<Corps *> *corps) {
     srand(time(NULL));
 
     _x = x;
@@ -18,18 +18,13 @@ void Corps::Init(const double x, const double y, const double masse, const unsig
 
     // Bon, on va dire qu'on est en mètre et qu'on utilise des kilogrammes
     // G = 6.67430e-11;
-    G = 1000;
+    G = 100;
 
     v.resize(2);
     v[0] = 0;
     v[1] = 0;
 
-    if (cRef == NULL) {
-        CorpsRef = this;
-    }
-    else {
-        CorpsRef = cRef;
-    }
+    _corps = corps;
 
     LargeurPolice = MeasureText(nom.c_str(), 20);
     cout << nom << endl;
@@ -37,47 +32,65 @@ void Corps::Init(const double x, const double y, const double masse, const unsig
 
 void Corps::Update() {
     Draw();
-    if (_nom == "Soleil")
+    if (_nom == "Soleil") {
         return;
+    }
 
-    vector<double> u;
-    u.resize(2);
-    u[0] = CorpsRef->_x - _x;
-    u[1] = CorpsRef->_y - _y;
+    vector<double>sommeForce;
+    sommeForce.resize(2);
+    for (auto co : *_corps) {
+        if (co == this) {
+            continue;
+        }
 
-    double distance = sqrt(u[0] * u[0] + u[1] * u[1]);
+        vector<double> u;
+        u.resize(2);
+        u[0] = co->_x - _x;
+        u[1] = co->_y - _y;
 
-    // Pour mettre le vecteur sur 1
-    u[0] = u[0] / distance;
-    u[1] = u[1] / distance;
+        double distance = sqrt(u[0] * u[0] + u[1] * u[1]);
 
-    auto s = (G * _masse * CorpsRef->_masse) / (distance * distance);
+        // Pour mettre le vecteur sur 1
+        u[0] = u[0] / distance;
+        u[1] = u[1] / distance;
 
-    // Le vecteur de la force gravitationnelle
-    vector<double> F;
-    F.resize(2);
-    F[0] = u[0] * s;
-    F[1] = u[1] * s;
+        auto s = (G * _masse * co->_masse) / (distance * distance);
+
+        // Le vecteur de la force gravitationnelle
+        vector<double> F;
+        F.resize(2);
+        F[0] = u[0] * s;
+        F[1] = u[1] * s;
+
+        sommeForce[0] += F[0];
+        sommeForce[1] += F[1];
+    }
 
     // Le vecteur de l'accélération
     vector<double> a;
     a.resize(2);
-    a[0] = F[0] / _masse;
-    a[1] = F[1] / _masse;
+    a[0] = sommeForce[0] / _masse;
+    a[1] = sommeForce[1] / _masse;
 
-    float dt = GetFrameTime();
+    dt = GetFrameTime();
 
     v[0] += a[0] * dt;
     v[1] += a[1] * dt;
 
+    // cout << _nom << " : distance : " << distance << endl;
+    // cout << _nom << " : F->(" << F[0] << "; " << F[1] << ")" << endl;
+    // cout << _nom << " : a->(" << a[0] << "; " << a[1] << ")" << endl;
+    // cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
+    // cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
+}
+
+void Corps::Move() {
+    if (_nom == "Soleil") {
+        return;
+    }
+
     _x += v[0] * dt;
     _y += v[1] * dt;
-
-    cout << _nom << " : distance : " << distance << endl;
-    cout << _nom << " : F->(" << F[0] << "; " << F[1] << ")" << endl;
-    cout << _nom << " : a->(" << a[0] << "; " << a[1] << ")" << endl;
-    cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
-    cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
 
     trajectoire.push_back({});
     trajectoire.back().push_back(_x);
@@ -85,20 +98,29 @@ void Corps::Update() {
 }
 
 void Corps::Draw() {
-    DrawCircle(_x, _y, _rayon, _couleur);
-    DrawText(_nom.c_str(), (int)(_x) - LargeurPolice / 2, _y + _rayon + 10, 20, WHITE);
-
     for (auto point : trajectoire) {
         DrawCircle(point[0], point[1], 1, WHITE);
     }
+
+    DrawCircle(_x, _y, _rayon, _couleur);
+    DrawText(_nom.c_str(), (int)(_x) - LargeurPolice / 2, _y + _rayon + 10, 20, WHITE);
 }
 
-void Corps::SetVitesse() {
+void Corps::SetVitesse(Corps *CorpsRef) {
     double vOrbitale = sqrt((G * CorpsRef->_masse) / sqrt((_x - CorpsRef->_x) * (_x - CorpsRef->_x) + (_y - CorpsRef->_y) * (_y - CorpsRef->_y)));
+
+    if (CorpsRef == NULL) {
+        return;
+    }
 
     if (_x <= CorpsRef->_x)
         v[1] = -vOrbitale;
     else {
         v[1] = vOrbitale;
+    }
+
+    if (_nom == "La Lune") {
+        v[0] += CorpsRef->v[0];
+        v[1] += CorpsRef->v[1];
     }
 }
