@@ -20,18 +20,20 @@ int main() {
 
     // etoile1.Init((double)window.Largeur / 2 - 200, (double)window.Hauteur / 2, 10000, 50, RED, "Étoile 1", &etoile2);
     // etoile2.Init((double)window.Largeur / 2 + 200, (double)window.Hauteur / 2, 10000, 50, RED, "Étoile 2", &etoile1);
-    
-    soleil.Init((double)window.Largeur / 2, (double)window.Hauteur / 2, 10000, 50, RED, "Soleil", &corps);
-    terre.Init(400.0, (double)window.Hauteur / 2, 1000, 20, BLUE, "La Terre", &corps);
-    mercure.Init(1000, (double)window.Hauteur / 2, 700, 10, ORANGE, "Mercure", &corps);
-    // venus.Init(100, (double)window.Hauteur / 2, 900, 13, YELLOW, "Vénus", &corps);
-    lune.Init(370, (double)window.Hauteur / 2, 1, 5, GRAY, "La Lune", &corps);
+    /* NOTE :
+        Le vecteur passé en paramètre NE SERT À RIEN ICI !
+    */
+    soleil.Init((double)window.Largeur / 2, (double)window.Hauteur / 2, 1.9884e30, 50, {0, 0}, RED, "Soleil", &corps);
+    terre.Init((double)window.Largeur / 2 - 149597870.7e3, (double)window.Hauteur / 2, 5.9722e24, 4, {0, -50}, BLUE, "La Terre", &corps);
+    mercure.Init((double)window.Largeur / 2 + 57.9e9, (double)window.Hauteur / 2, 3.30e23, 10, {0, 50}, ORANGE, "Mercure", &corps);
+    venus.Init((double)window.Largeur / 2 - 108.2e9, (double)window.Hauteur / 2, 4.868e24, 18, {0, -50}, YELLOW, "Vénus", &corps);
+    lune.Init((double)window.Largeur / 2 - 149597870.7e3 - 384400000, (double)window.Hauteur / 2, 7.35e22, 2, {0, -50}, GRAY, "La Lune", &corps);
     // PlaneteRandom.Init(430, 700, 1, 15, GREEN, "Planète random", &corps);
 
     terre.SetVitesse(&soleil);
     lune.SetVitesse(&terre);
     mercure.SetVitesse(&soleil);
-    // venus.SetVitesse(&soleil);
+    venus.SetVitesse(&soleil);
     // PlaneteRandom.SetVitesse(&soleil);
     
     // etoile1.SetVitesse();
@@ -43,7 +45,7 @@ int main() {
     corps.push_back(&soleil);
     corps.push_back(&terre);
     corps.push_back(&mercure);
-    // corps.push_back(&venus);
+    corps.push_back(&venus);
     corps.push_back(&lune);
     // corps.push_back(&PlaneteRandom);
 

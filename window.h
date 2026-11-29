@@ -14,4 +14,7 @@ public:
     const int Largeur = 1500;
     const int Hauteur = 1000;
     const char *Titre = "Simulateur spatial";
+
+private:
+    Camera2D camera;
 };

@@ -7,9 +7,10 @@ using namespace std;
 
 class Corps {
 public:
-    void Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, vector<Corps *> *corps);
+    void Init(const double x, const double y, const double masse, const unsigned rayon, vector<double> VitesseInitiale, const Color couleur, const string nom, vector<Corps *> *corps);
     void Update();
     void Move();
+    void Draw();
     void SetVitesse(Corps *CorpsRef);
 
     double _x;
@@ -33,6 +34,4 @@ private:
 
     int LargeurPolice;
     int i = 0;
-
-    void Draw();
 };

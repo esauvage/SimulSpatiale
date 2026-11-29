@@ -5,7 +5,7 @@
 #include <ctime>
 #include <cmath>
 
-void Corps::Init(const double x, const double y, const double masse, const unsigned rayon, const Color couleur, const string nom, vector<Corps *> *corps) {
+void Corps::Init(const double x, const double y, const double masse, const unsigned rayon, vector<double> VitesseInitiale, const Color couleur, const string nom, vector<Corps *> *corps) {
     srand(time(NULL));
 
     _x = x;
@@ -17,12 +17,12 @@ void Corps::Init(const double x, const double y, const double masse, const unsig
     _nom = nom;
 
     // Bon, on va dire qu'on est en mètre et qu'on utilise des kilogrammes
-    // G = 6.67430e-11;
-    G = 100;
+    G = 6.67430e-11;
+    // G = 10;
 
     v.resize(2);
-    v[0] = 0;
-    v[1] = 0;
+    v[0] = VitesseInitiale[0];
+    v[1] = VitesseInitiale[1];
 
     _corps = corps;
 
@@ -32,9 +32,9 @@ void Corps::Init(const double x, const double y, const double masse, const unsig
 
 void Corps::Update() {
     Draw();
-    if (_nom == "Soleil") {
-        return;
-    }
+    // if (_nom == "Soleil") {
+    //     return;
+    // }
 
     vector<double>sommeForce;
     sommeForce.resize(2);
@@ -72,16 +72,21 @@ void Corps::Update() {
     a[0] = sommeForce[0] / _masse;
     a[1] = sommeForce[1] / _masse;
 
-    dt = GetFrameTime();
+    // dt = GetFrameTime();
+    // dt = 100000;
+    dt = 3600;
 
     v[0] += a[0] * dt;
     v[1] += a[1] * dt;
 
-    // cout << _nom << " : distance : " << distance << endl;
-    // cout << _nom << " : F->(" << F[0] << "; " << F[1] << ")" << endl;
-    // cout << _nom << " : a->(" << a[0] << "; " << a[1] << ")" << endl;
     // cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
     // cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
+
+    int i = 0;
+    while (trajectoire.size() > 2000) {
+        trajectoire.erase(trajectoire.begin() + i);
+        i++;
+    }
 }
 
 void Corps::Move() {
@@ -99,11 +104,11 @@ void Corps::Move() {
 
 void Corps::Draw() {
     for (auto point : trajectoire) {
-        DrawCircle(point[0], point[1], 1, WHITE);
+        DrawCircle(point[0] / 100000000 + 1080 / 2, point[1] / 100000000 + 720 / 2, 1, WHITE);
     }
 
-    DrawCircle(_x, _y, _rayon, _couleur);
-    DrawText(_nom.c_str(), (int)(_x) - LargeurPolice / 2, _y + _rayon + 10, 20, WHITE);
+    DrawCircle(_x / 100000000 + 1080 / 2, _y / 100000000 + 720 / 2, _rayon, _couleur);
+    DrawText(_nom.c_str(), (int)(_x / 100000000 + 1080 / 2) - LargeurPolice / 2, _y / 100000000 + _rayon + 10 + 720 / 2, 20, WHITE);
 }
 
 void Corps::SetVitesse(Corps *CorpsRef) {
@@ -119,8 +124,10 @@ void Corps::SetVitesse(Corps *CorpsRef) {
         v[1] = vOrbitale;
     }
 
-    if (_nom == "La Lune") {
-        v[0] += CorpsRef->v[0];
-        v[1] += CorpsRef->v[1];
-    }
+    v[0] += CorpsRef->v[0];
+    v[1] += CorpsRef->v[1];
+    // if (_nom == "La Lune") {
+    //     v[0] += CorpsRef->v[0];
+    //     v[1] += CorpsRef->v[1];
+    // }
 }
