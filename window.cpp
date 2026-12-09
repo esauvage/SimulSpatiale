@@ -22,7 +22,7 @@ void Window::Update(vector<Corps *> corps) {
 
     for (auto c : corps) {
         _corps.push_back(*c);
-        c->Update();
+        c->Update(&corps);
         c->Move();
     }
 
@@ -47,7 +47,7 @@ void Window::Update(vector<Corps *> corps) {
 
         for (auto c : corps) {
             if (!EnPause) {
-                c->Update();
+                c->Update(&corps);
                 c->Move();   
             }
             c->Draw();

@@ -7,8 +7,8 @@ using namespace std;
 
 class Corps {
 public:
-    void Init(const double x, const double y, const double masse, const unsigned rayon, vector<double> VitesseInitiale, const Color couleur, const string nom, vector<Corps *> *corps);
-    void Update();
+    void Init(const double x, const double y, const double masse, const unsigned rayon, vector<double> VitesseInitiale, const Color couleur, const string nom);
+    void Update(vector<Corps *> *corps);
     void Move();
     void Draw();
     void SetVitesse(Corps *CorpsRef);

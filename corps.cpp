@@ -1,11 +1,12 @@
 #include "corps.h"
-#include <cstdlib>
-#include <raylib.h>
+#include <cmath>
 #include <cstdlib>
 #include <ctime>
-#include <cmath>
+#include <raylib.h>
 
-void Corps::Init(const double x, const double y, const double masse, const unsigned rayon, vector<double> VitesseInitiale, const Color couleur, const string nom, vector<Corps *> *corps) {
+void Corps::Init(const double x, const double y, const double masse,
+                 const unsigned rayon, vector<double> VitesseInitiale,
+                 const Color couleur, const string nom) {
     srand(time(NULL));
 
     _x = x;
@@ -24,21 +25,21 @@ void Corps::Init(const double x, const double y, const double masse, const unsig
     v[0] = VitesseInitiale[0];
     v[1] = VitesseInitiale[1];
 
-    _corps = corps;
+    // _corps = corps;
 
     LargeurPolice = MeasureText(nom.c_str(), 20);
     cout << nom << endl;
 }
 
-void Corps::Update() {
+void Corps::Update(vector<Corps *> *corps) {
     Draw();
     // if (_nom == "Soleil") {
     //     return;
     // }
 
-    vector<double>sommeForce;
+    vector<double> sommeForce;
     sommeForce.resize(2);
-    for (auto co : *_corps) {
+    for (auto co : *corps) {
         if (co == this) {
             continue;
         }
@@ -74,7 +75,8 @@ void Corps::Update() {
 
     // dt = GetFrameTime();
     // dt = 100000;
-    dt = 3600;
+    // dt = 3600;
+    dt = 5000;
 
     v[0] += a[0] * dt;
     v[1] += a[1] * dt;
@@ -104,19 +106,22 @@ void Corps::Move() {
 
 void Corps::Draw() {
     for (auto point : trajectoire) {
-        DrawCircle(point[0] / 100000000 + 1080 / 2, point[1] / 100000000 + 720 / 2, 1, WHITE);
+        DrawCircle((float)point[0], (float)point[1], 1, WHITE);
     }
 
-    DrawCircle(_x / 100000000 + 1080 / 2, _y / 100000000 + 720 / 2, _rayon, _couleur);
-    DrawText(_nom.c_str(), (int)(_x / 100000000 + 1080 / 2) - LargeurPolice / 2, _y / 100000000 + _rayon + 10 + 720 / 2, 20, WHITE);
+    DrawCircle(_x, _y, _rayon, _couleur);
+    DrawText(_nom.c_str(), (int)(_x)-LargeurPolice / 2, _y + _rayon + 10, 20,
+             WHITE);
 }
 
 void Corps::SetVitesse(Corps *CorpsRef) {
-    double vOrbitale = sqrt((G * CorpsRef->_masse) / sqrt((_x - CorpsRef->_x) * (_x - CorpsRef->_x) + (_y - CorpsRef->_y) * (_y - CorpsRef->_y)));
-
     if (CorpsRef == NULL) {
         return;
     }
+
+    double vOrbitale = sqrt((G * CorpsRef->_masse) /
+                            sqrt((_x - CorpsRef->_x) * (_x - CorpsRef->_x) +
+                                 (_y - CorpsRef->_y) * (_y - CorpsRef->_y)));
 
     if (_x <= CorpsRef->_x)
         v[1] = -vOrbitale;
