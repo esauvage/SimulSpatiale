@@ -2,9 +2,9 @@
 #define CORPS_H
 
 #include <iostream>
-#include "raylib.h"
 #include <string>
 #include <vector>
+#include "include/raylib.h"
 
 using namespace std;
 
@@ -13,7 +13,7 @@ class Corps {
     void Init(const double x, const double y, const double masse,
               const unsigned rayon, vector<double> VitesseInitiale,
               const Color couleur, const string nom);
-    Corps Update(vector<Corps> corps);
+    Corps Update(vector<Corps> &corps);
     Corps Move();
     void Draw();
     void SetVitesse(Corps CorpsRef);

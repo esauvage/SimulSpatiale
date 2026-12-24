@@ -13,14 +13,16 @@ Window::Window() {
     camera.zoom = 1.0f;
 
     FileReader f;
-    f.GetCorpsFromFile("conf.sconf");
+    corps = f.GetCorpsFromFile("conf.sconf");
 }
 
 Window::~Window() { CloseWindow(); }
 
 void Window::Update(vector<Corps> corps) {
+    vector<Corps> _corps = this->corps;
+
+    cout << "Taille du vecteur _corps : " << _corps.size() << endl;
     SetTargetFPS(60);
-    vector<Corps> _corps = corps;
 
     for (int c = 0; c < _corps.size(); c++)
         _corps[c] = _corps[c].Update(_corps);

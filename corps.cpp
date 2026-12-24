@@ -28,10 +28,10 @@ void Corps::Init(const double x, const double y, const double masse,
     // _corps = corps;
 
     LargeurPolice = MeasureText(nom.c_str(), 20);
-    cout << nom << endl;
+    // cout << nom << endl;
 }
 
-Corps Corps::Update(vector<Corps> corps) {
+Corps Corps::Update(vector<Corps> &corps) {
     // Draw();
     // if (_nom == "Soleil") {
     //     return;

@@ -12,11 +12,12 @@ class Window {
 
     void Update(vector<Corps> corps);
 
-    const int Largeur = 1500;
-    const int Hauteur = 1000;
+    const int Largeur = 700;
+    const int Hauteur = 500;
     const char *Titre = "Simulateur spatial";
 
   private:
     Camera2D camera;
     FileReader freader;
+    vector<Corps> corps;
 };
