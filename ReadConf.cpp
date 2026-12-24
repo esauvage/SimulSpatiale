@@ -1,5 +1,9 @@
 #include "ReadConf.h"
 #include <sstream>
+#include <map>
+#include <variant>
+
+using namespace std;
 
 vector<string> FileReader::Split(string str, char delimiter) {
     stringstream ss(str);
@@ -38,9 +42,12 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
         double Masse;
         unsigned Rayon;
         Color Couleur;
+		map<string, variant<int, Color, string> > Properties;
 
         for (auto &arg : args) {
             vector<string> VecteurArgument = Split(arg, '=');
+			//TODO : enlever le if en passant par une map de variant
+			Properties[VecteurArgument[0]] = variant<int, Color, string>(atoi(VecteurArgument[1].c_str()));
             try{
                 if (VecteurArgument[0] == "name") {
                     Nom = VecteurArgument[1];

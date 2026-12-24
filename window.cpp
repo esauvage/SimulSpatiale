@@ -2,6 +2,8 @@
 #include <cmath>
 #include "raylib.h"
 
+using namespace std;
+
 Window::Window() {
     InitWindow(Largeur, Hauteur, Titre);
     camera = {0};
@@ -18,17 +20,15 @@ Window::Window() {
 
 Window::~Window() { CloseWindow(); }
 
-void Window::Update(vector<Corps> corps) {
-    vector<Corps> _corps = this->corps;
-
-    cout << "Taille du vecteur _corps : " << _corps.size() << endl;
+void Window::Update() {
+	cout << "Taille du vecteur corps : " << corps.size() << endl;
     SetTargetFPS(60);
 
-    for (int c = 0; c < _corps.size(); c++)
-        _corps[c] = _corps[c].Update(_corps);
+	for (int c = 0; c < corps.size(); c++)
+		corps[c] = corps[c].Update(corps);
 
-    for (int c = 0; c < _corps.size(); c++)
-        _corps[c] = _corps[c].Move();
+	for (int c = 0; c < corps.size(); c++)
+		corps[c] = corps[c].Move();
 
     bool EnPause = false;
     while (!WindowShouldClose()) {
@@ -51,15 +51,15 @@ void Window::Update(vector<Corps> corps) {
         BeginMode2D(camera);
         ClearBackground(BLACK);
 
-        for (int c = 0; c < _corps.size(); c++) {
+		for (int c = 0; c < corps.size(); c++) {
             if (!EnPause)
-                _corps[c] = _corps[c].Update(_corps);
+				corps[c] = corps[c].Update(corps);
         }
 
-        for (int c = 0; c < _corps.size(); c++) {
+		for (int c = 0; c < corps.size(); c++) {
             if (!EnPause)
-                _corps[c] = _corps[c].Move();
-            _corps[c].Draw();
+				corps[c] = corps[c].Move();
+			corps[c].Draw();
         }
 
         EndMode2D();

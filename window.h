@@ -3,14 +3,12 @@
 #include "raylib.h"
 #include <vector>
 
-using namespace std;
-
 class Window {
   public:
     Window();
     ~Window();
 
-    void Update(vector<Corps> corps);
+	void Update();
 
     const int Largeur = 700;
     const int Hauteur = 500;
@@ -19,5 +17,5 @@ class Window {
   private:
     Camera2D camera;
     FileReader freader;
-    vector<Corps> corps;
+	std::vector<Corps> corps;
 };
