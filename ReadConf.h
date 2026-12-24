@@ -1,9 +1,17 @@
+#ifndef READ_CONF_H
+#define READ_CONF_H
+
 #include "corps.h"
+#include <fstream>
+#include <iostream>
 #include <string>
+#include <vector>
 
 using namespace std;
 
 class FileReader {
   public:
-    Corps GetCorpsFromFile(string filename);
+    vector<Corps> GetCorpsFromFile(string filename);
 };
+
+#endif // READ_CONF_H
