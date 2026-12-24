@@ -2,7 +2,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <ctime>
-#include <raylib.h>
+#include "raylib.h"
 
 void Corps::Init(const double x, const double y, const double masse,
                  const unsigned rayon, vector<double> VitesseInitiale,
@@ -31,23 +31,23 @@ void Corps::Init(const double x, const double y, const double masse,
     cout << nom << endl;
 }
 
-void Corps::Update(vector<Corps *> *corps) {
-    Draw();
+Corps Corps::Update(vector<Corps> corps) {
+    // Draw();
     // if (_nom == "Soleil") {
     //     return;
     // }
 
     vector<double> sommeForce;
     sommeForce.resize(2);
-    for (auto co : *corps) {
-        if (co == this) {
+    for (auto co : corps) {
+        if (co._nom == _nom) {
             continue;
         }
 
         vector<double> u;
         u.resize(2);
-        u[0] = co->_x - _x;
-        u[1] = co->_y - _y;
+        u[0] = co._x - _x;
+        u[1] = co._y - _y;
 
         double distance = sqrt(u[0] * u[0] + u[1] * u[1]);
 
@@ -55,7 +55,7 @@ void Corps::Update(vector<Corps *> *corps) {
         u[0] = u[0] / distance;
         u[1] = u[1] / distance;
 
-        auto s = (G * _masse * co->_masse) / (distance * distance);
+        auto s = (G * _masse * co._masse) / (distance * distance);
 
         // Le vecteur de la force gravitationnelle
         vector<double> F;
@@ -89,11 +89,13 @@ void Corps::Update(vector<Corps *> *corps) {
         trajectoire.erase(trajectoire.begin() + i);
         i++;
     }
+
+    return *this;
 }
 
-void Corps::Move() {
+Corps Corps::Move() {
     if (_nom == "Soleil") {
-        return;
+        return *this;
     }
 
     _x += v[0] * dt;
@@ -102,6 +104,8 @@ void Corps::Move() {
     trajectoire.push_back({});
     trajectoire.back().push_back(_x);
     trajectoire.back().push_back(_y);
+
+    return *this;
 }
 
 void Corps::Draw() {
@@ -114,23 +118,23 @@ void Corps::Draw() {
              WHITE);
 }
 
-void Corps::SetVitesse(Corps *CorpsRef) {
-    if (CorpsRef == NULL) {
+void Corps::SetVitesse(Corps CorpsRef) {
+    /*if (CorpsRef == NULL) {
         return;
-    }
+    }*/
 
-    double vOrbitale = sqrt((G * CorpsRef->_masse) /
-                            sqrt((_x - CorpsRef->_x) * (_x - CorpsRef->_x) +
-                                 (_y - CorpsRef->_y) * (_y - CorpsRef->_y)));
+    double vOrbitale = sqrt((G * CorpsRef._masse) /
+                            sqrt((_x - CorpsRef._x) * (_x - CorpsRef._x) +
+                                 (_y - CorpsRef._y) * (_y - CorpsRef._y)));
 
-    if (_x <= CorpsRef->_x)
+    if (_x <= CorpsRef._x)
         v[1] = -vOrbitale;
     else {
         v[1] = vOrbitale;
     }
 
-    v[0] += CorpsRef->v[0];
-    v[1] += CorpsRef->v[1];
+    v[0] += CorpsRef.v[0];
+    v[1] += CorpsRef.v[1];
     // if (_nom == "La Lune") {
     //     v[0] += CorpsRef->v[0];
     //     v[1] += CorpsRef->v[1];
