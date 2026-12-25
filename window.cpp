@@ -1,6 +1,6 @@
 #include "window.h"
 #include <cmath>
-#include "raylib.h"
+#include "include/raylib.h"
 
 using namespace std;
 

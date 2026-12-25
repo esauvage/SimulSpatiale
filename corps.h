@@ -18,6 +18,8 @@ class Corps {
     void Draw();
     void SetVitesse(Corps CorpsRef);
 
+    string GetName();
+
     double _x;
     double _y;
 

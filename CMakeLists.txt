@@ -11,6 +11,7 @@ add_executable(SimulSpatiale main.cpp
 
 include(GNUInstallDirs)
 
+# link_directories("C:/Users/PC/Programmation/C-C++/Github/SimulSpatiale/lib")
 target_link_libraries(SimulSpatiale raylib)
 install(TARGETS SimulSpatiale
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}

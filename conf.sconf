@@ -1,1 +1,2 @@
-name=Corps1 posX=0 posY=0 masse=1000 couleur=pink rayon=20
+name=Soleil posX=0 poxY=0 masse=1000 couleur=orange rayon=50 Corpsref=Aucun
+name=Terre posX=-100 posY=0 masse=1 couleur=pink rayon=20 CorpsRef=Soleil

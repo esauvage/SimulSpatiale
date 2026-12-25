@@ -33,8 +33,8 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
     int IndexLine = 0;
     for (auto &ligne : lignes) {
         auto args = Split(ligne, ' ');
-        if (args.size() != 6) { 
-            cout << "Ligne " << IndexLine + 1 << " : " << args.size() << " arguments donnés à la place de 6." << endl;
+        if (args.size() != 7) { 
+            cout << "Ligne " << IndexLine + 1 << " : " << args.size() << " arguments donnés à la place de 7." << endl;
             continue;
         }
         string Nom;
@@ -42,13 +42,16 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
         double Masse;
         unsigned Rayon;
         Color Couleur;
-		map<string, variant<int, Color, string> > Properties;
+        Corps CorpsRef;
+
+        bool IsCorpsRef = false;
+		// map<string, variant<int, Color, string> > Properties;
 
         for (auto &arg : args) {
             vector<string> VecteurArgument = Split(arg, '=');
 			//TODO : enlever le if en passant par une map de variant
-			Properties[VecteurArgument[0]] = variant<int, Color, string>(atoi(VecteurArgument[1].c_str()));
-            try{
+			// Properties[VecteurArgument[0]] = variant<int, Color, string>(atoi(VecteurArgument[1].c_str()));
+            try {
                 if (VecteurArgument[0] == "name") {
                     Nom = VecteurArgument[1];
                 }
@@ -63,6 +66,14 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
                 }
                 else if (VecteurArgument[0] == "rayon") {
                     Rayon = atoi(VecteurArgument[1].c_str());
+                }
+                else if (VecteurArgument[0] == "CorpsRef") {
+                    for (auto &c : corps) {
+                        if (c.GetName() == VecteurArgument[1]) {
+                            CorpsRef = c;
+                            IsCorpsRef = true;
+                        }
+                    }
                 }
                 else if (VecteurArgument[0] == "couleur") {
                     if (VecteurArgument[1] == "red") Couleur = RED;
@@ -88,6 +99,10 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
         
         Corps c;
         c.Init(Pos.x, Pos.y, Masse, Rayon, {0.0, 0.0}, Couleur, Nom);
+
+        if (IsCorpsRef) {
+            c.SetVitesse(CorpsRef);
+        }
 
         corps.push_back(c);
 

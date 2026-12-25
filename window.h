@@ -1,6 +1,6 @@
 #include "ReadConf.h"
 #include "corps.h"
-#include "raylib.h"
+#include "include/raylib.h"
 #include <vector>
 
 class Window {

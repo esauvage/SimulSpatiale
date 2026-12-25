@@ -2,7 +2,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <ctime>
-#include "raylib.h"
+#include "include/raylib.h"
 
 void Corps::Init(const double x, const double y, const double masse,
                  const unsigned rayon, vector<double> VitesseInitiale,
@@ -139,4 +139,8 @@ void Corps::SetVitesse(Corps CorpsRef) {
     //     v[0] += CorpsRef->v[0];
     //     v[1] += CorpsRef->v[1];
     // }
+}
+
+string Corps::GetName() {
+    return _nom;
 }
