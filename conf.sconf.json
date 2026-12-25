@@ -1,0 +1,29 @@
+{
+    "G" : 6.67430e-11,
+    "corps" : [
+        {
+            "Nom" : "Soleil",
+            "Position" : {"x" : 0, "y" : 0},
+            "Masse" : 10000,
+            "Rayon" : 50,
+            "Couleur" : "orange",
+            "CorpsRef" : "Aucun"
+        },
+        {
+            "Nom" : "Terre",
+            "Position" : {"x" : -500, "y" : 0},
+            "Masse" : 100,
+            "Rayon" : 4,
+            "Couleur" : "blue",
+            "CorpsRef" : "Soleil"
+        },
+        {
+            "Nom" : "Lune",
+            "Position" : {"x" : -510, "y" : 0},
+            "Masse" : 1,
+            "Rayon" : 2,
+            "Couleur" : "gray",
+            "CorpsRef" : "Terre"
+        }
+    ]
+}
