@@ -24,6 +24,14 @@
             "Rayon" : 2,
             "Couleur" : "gray",
             "CorpsRef" : "Terre"
+        },
+        {
+            "Nom" : "Mars",
+            "Position" : {"x" : -1500, "y" : 0},
+            "Masse" : 100,
+            "Rayon" : 3,
+            "Couleur" : "red",
+            "CorpsRef" : "Soleil"
         }
     ]
 }

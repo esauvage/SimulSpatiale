@@ -10,6 +10,11 @@ public:
     Vecteur(std::vector<T> Valeurs = std::vector<T>()) {
         this->Valeurs = Valeurs;
     }
+
+    void operator = (Vecteur<T> a) {
+        Valeurs = a.GetValeurs();
+    }
+
     Vecteur<T> operator + (Vecteur<T> a) {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
@@ -20,6 +25,7 @@ public:
         v.SetValeurs(c);
         return v;
     }
+
     Vecteur<T> operator - (Vecteur<T> a) {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
@@ -30,6 +36,7 @@ public:
         v.SetValeurs(c);
         return v;
     }
+
     Vecteur<T> operator * (T a) {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
@@ -58,6 +65,10 @@ public:
         }
     }
 
+    void operator += (Vecteur<T> a) {
+        *this = *this + a;
+    }
+
     T &operator [] (size_t a) {
         return Valeurs[a];
     }
@@ -80,6 +91,14 @@ public:
 
     void SetValeurs(std::vector<T> &v) {
         Valeurs = v;
+    }
+
+    ssize_t size() {
+        return Valeurs.size();
+    }
+
+    void remove(ssize_t i) {
+        Valeurs.erase(Valeurs.begin() + i);
     }
 private:
     std::vector<T> Valeurs;

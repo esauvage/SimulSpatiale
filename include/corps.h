@@ -9,7 +9,7 @@
 class Corps {
   public:
     void Init(const double x, const double y, const double masse,
-              const unsigned rayon, std::vector<double> VitesseInitiale,
+              const unsigned rayon, Vecteur<double> VitesseInitiale,
               const Color couleur, const std::string nom);
     Corps Update(std::vector<Corps> &corps);
     Corps Move();
@@ -18,8 +18,8 @@ class Corps {
     void SetG(const double G);
 
     std::string GetName();
-    Vector2 GetPos() {
-      return (Vector2){(float)_x, (float)_y};
+    Vecteur<double> GetPos() {
+      return Pos;
     }
 
     double GetMasse() {
@@ -30,8 +30,8 @@ class Corps {
       return _rayon;
     }
 
-    double _x;
-    double _y;
+    // double _x;
+    // double _y;
 
   private:
     Vecteur<double> Pos;
@@ -46,10 +46,8 @@ class Corps {
     Color _couleur;
     std::string _nom;
 
-    // std::vector<Corps *> *_corps;
-
-    std::vector<double> v;
-    std::vector<std::vector<int>> trajectoire;
+    Vecteur<double> v;
+    Vecteur<Vecteur<double>> trajectoire;
 
     int LargeurPolice;
     int i = 0;

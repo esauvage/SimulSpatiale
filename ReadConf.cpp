@@ -1,4 +1,5 @@
 #include "include/ReadConf.h"
+#include "include/vecteur.h"
 #include <sstream>
 #include <map>
 #include <variant>
@@ -50,7 +51,7 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
         else if (j["Couleur"] == "gray") Couleur = GRAY;
         else Couleur = RED;
 
-        c.Init(j["Position"]["x"], j["Position"]["y"], j["Masse"], j["Rayon"], {0.0, 0.0}, Couleur, j["Nom"]);
+        c.Init(j["Position"]["x"], j["Position"]["y"], j["Masse"], j["Rayon"], Vecteur<double>({0.0, 0.0}), Couleur, j["Nom"]);
 
         if (j["CorpsRef"] != "Aucun") {
             for (auto &co : corps) {
@@ -61,7 +62,7 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
             }
         }
         
-        cout << "Création d'un corps avec un nom " << c.GetName() << " rayon : " << c.GetRayon() << " Masse : " << c.GetMasse() << " Pos.x : " << c.GetPos().x << " Pos.y : " << c.GetPos().y << endl;
+        cout << "Création d'un corps avec un nom " << c.GetName() << " rayon : " << c.GetRayon() << " Masse : " << c.GetMasse() << " Pos.x : " << c.GetPos()[0] << " Pos.y : " << c.GetPos()[1] << endl;
         corps.push_back(c);
     }
     rv.corps = corps;
