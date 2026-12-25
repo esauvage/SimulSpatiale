@@ -19,5 +19,10 @@ class Window {
     FileReader freader;
 	  std::vector<Corps> corps;
 
+    int dt = 100000;
+
     void MoveCam();
+    void UpdateDt();
+
+    void DrawDt();
 };

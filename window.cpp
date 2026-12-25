@@ -33,16 +33,18 @@ void Window::Update() {
 		corps[c] = corps[c].Move();
 
     bool EnPause = false;
+
     while (!WindowShouldClose()) {
         if (IsKeyPressed(KEY_SPACE)) {
             EnPause = !EnPause;
         }
 
         MoveCam();
+        UpdateDt();
 
         BeginDrawing();
-        BeginMode2D(camera);
         ClearBackground(BLACK);
+        BeginMode2D(camera);
 
 		for (int c = 0; c < corps.size(); c++) {
             if (!EnPause)
@@ -56,6 +58,7 @@ void Window::Update() {
         }
 
         EndMode2D();
+        DrawDt();
         EndDrawing();
     }
 }
@@ -82,4 +85,29 @@ void Window::MoveCam() {
     camera.target.y += Deplacement.y * 10;
 
     camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f));
+}
+
+void Window::UpdateDt() {
+    if (IsKeyPressed(KEY_O)) {
+        if (dt > 0) {
+            dt += 1000;
+
+            for (auto &c : corps) {
+                c.SetDt(dt);
+            }
+        }
+    }
+    else if (IsKeyPressed(KEY_L)) {
+        if (dt > 0) {
+            dt -= 1000;
+    
+            for (auto &c : corps) {
+                c.SetDt(dt);
+            }
+        }
+    }
+}
+
+void Window::DrawDt() {
+    DrawText(TextFormat("Delta temps : %05i", dt), 10, 10, 25, WHITE);
 }

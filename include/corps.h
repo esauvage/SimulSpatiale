@@ -30,8 +30,9 @@ class Corps {
       return _rayon;
     }
 
-    // double _x;
-    // double _y;
+    void SetDt(const float dt) {
+      this->dt = dt;
+    }
 
   private:
     Vecteur<double> Pos;
@@ -41,7 +42,7 @@ class Corps {
 
     double G;
 
-    float dt;
+    int dt;
 
     Color _couleur;
     std::string _nom;

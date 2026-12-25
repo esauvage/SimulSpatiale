@@ -10,9 +10,6 @@ void Corps::Init(const double x, const double y, const double masse,
                  const Color couleur, const string nom) {
     srand(time(NULL));
 
-    // _x = x;
-    // _y = y;
-
     Pos.push(x);
     Pos.push(y);
 
@@ -26,6 +23,8 @@ void Corps::Init(const double x, const double y, const double masse,
     G = 6.67430e-11;
 
     v = VitesseInitiale;
+
+    dt = 100000;
 
     LargeurPolice = MeasureText(nom.c_str(), 20);
 }
@@ -41,7 +40,8 @@ Corps Corps::Update(vector<Corps> &corps) {
         
         auto distance = u.Norme();
         // Pour mettre le vecteur sur 1
-        u /= distance;
+        if (distance != 0)
+            u /= distance;
 
         auto s = (G * _masse * co._masse) / (distance * distance);
 
@@ -53,11 +53,6 @@ Corps Corps::Update(vector<Corps> &corps) {
 
     // Le vecteur de l'accélération
     auto a = sommeForce / _masse;
-
-    // dt = GetFrameTime();
-    dt = 100000;
-    // dt = 3600;
-    // dt = 5000;
 
     v += a * dt;
 
