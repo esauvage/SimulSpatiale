@@ -1,2 +1,4 @@
-name=Soleil posX=0 poxY=0 masse=1000 couleur=orange rayon=50 Corpsref=Aucun
-name=Terre posX=-100 posY=0 masse=1 couleur=pink rayon=20 CorpsRef=Soleil
+G=6.67430e-11
+name=Soleil posX=0 poxY=0 masse=10000 couleur=orange rayon=50 Corpsref=Aucun
+name=Terre posX=-500 posY=0 masse=100 couleur=blue rayon=4 CorpsRef=Soleil
+name=Lune posX=-510 poxY=0 masse=1 couleur=gray rayon=2 CorpsRef=Terre

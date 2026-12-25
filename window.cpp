@@ -7,13 +7,17 @@ Window::Window() {
     InitWindow(Largeur, Hauteur, Titre);
     camera = {0};
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
-    // camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
     camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
     camera.rotation = 0.0f;
     camera.zoom = 1.0f;
 
     FileReader f;
-    corps = f.GetCorpsFromFile("conf.sconf");
+    FileReader::ReturnValue ReturnValue = f.GetCorpsFromFile("conf.sconf");
+    corps = ReturnValue.corps;
+
+    for (auto &c : corps) {
+        c.SetG(ReturnValue.G);
+    }
 }
 
 Window::~Window() { CloseWindow(); }

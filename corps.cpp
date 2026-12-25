@@ -19,6 +19,7 @@ void Corps::Init(const double x, const double y, const double masse,
     _nom = nom;
 
     // Bon, on va dire qu'on est en mètre et qu'on utilise des kilogrammes
+    // G est par défaut à cette valeur
     G = 6.67430e-11;
     // G = 10;
 
@@ -75,9 +76,9 @@ Corps Corps::Update(vector<Corps> &corps) {
     a[1] = sommeForce[1] / _masse;
 
     // dt = GetFrameTime();
-    // dt = 100000;
+    dt = 100000;
     // dt = 3600;
-    dt = 5000;
+    // dt = 5000;
 
     v[0] += a[0] * dt;
     v[1] += a[1] * dt;
@@ -144,4 +145,8 @@ void Corps::SetVitesse(Corps CorpsRef) {
 
 string Corps::GetName() {
     return _nom;
+}
+
+void Corps::SetG(const double G) {
+    this->G = G;
 }

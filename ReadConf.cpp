@@ -17,12 +17,14 @@ vector<string> FileReader::Split(string str, char delimiter) {
     return result;
 }
 
-vector<Corps> FileReader::GetCorpsFromFile(string filename) {
+FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
     vector<Corps> corps;
     vector<string> lignes;
     string data;
 
     ifstream ConfFile(filename);
+
+    ReturnValue rv = {{}, 6.67430e-11};
 
     while (getline(ConfFile, data)) {
         lignes.push_back(data);
@@ -32,13 +34,29 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
 
     int IndexLine = 0;
     for (auto &ligne : lignes) {
+        /*
+        Récupérer en premier la constance gravitationnelle
+        */
+        if (IndexLine == 0) {
+            auto args = Split(ligne, '=');
+            try {
+                rv.G = atof(args[1].c_str());
+            }
+            catch (const std::exception &e) {
+                cout << "Erreur : Vous avez probablement mal défini votre variable de gravitation.";
+                return rv;
+            }
+            IndexLine++;
+            continue;
+        }
+
         auto args = Split(ligne, ' ');
         if (args.size() != 7) { 
             cout << "Ligne " << IndexLine + 1 << " : " << args.size() << " arguments donnés à la place de 7." << endl;
             continue;
         }
         string Nom;
-        Vector2 Pos;
+        Vector2 Pos = {0, 0};
         double Masse;
         unsigned Rayon;
         Color Couleur;
@@ -62,7 +80,7 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
                     Pos.y = atoi(VecteurArgument[1].c_str());
                 }
                 else if (VecteurArgument[0] == "masse") {
-                    Masse = atoi(VecteurArgument[1].c_str());
+                    Masse = atof(VecteurArgument[1].c_str());
                 }
                 else if (VecteurArgument[0] == "rayon") {
                     Rayon = atoi(VecteurArgument[1].c_str());
@@ -109,6 +127,8 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
         IndexLine++;
     }
 
-    cout << corps.size() << endl;
-    return corps;
+    // cout << corps.size() << endl;
+    rv.corps = corps;
+
+    return rv;
 }
