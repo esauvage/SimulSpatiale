@@ -1,5 +1,4 @@
 #include "window.h"
-#include "include/raylib.h"
 #include <vector>
 
 using namespace std;

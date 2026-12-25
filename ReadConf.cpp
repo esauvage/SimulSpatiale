@@ -1,4 +1,4 @@
-#include "ReadConf.h"
+#include "include/ReadConf.h"
 #include <sstream>
 #include <map>
 #include <variant>
@@ -22,7 +22,7 @@ vector<Corps> FileReader::GetCorpsFromFile(string filename) {
     vector<string> lignes;
     string data;
 
-    ifstream ConfFile("conf.sconf");
+    ifstream ConfFile(filename);
 
     while (getline(ConfFile, data)) {
         lignes.push_back(data);

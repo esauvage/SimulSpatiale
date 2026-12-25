@@ -1,8 +1,9 @@
-#include "corps.h"
+#include "include/corps.h"
 #include <cmath>
 #include <cstdlib>
 #include <ctime>
-#include "include/raylib.h"
+
+using namespace std;
 
 void Corps::Init(const double x, const double y, const double masse,
                  const unsigned rayon, vector<double> VitesseInitiale,

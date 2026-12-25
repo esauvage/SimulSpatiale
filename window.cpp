@@ -1,6 +1,5 @@
-#include "window.h"
+#include "include/window.h"
 #include <cmath>
-#include "include/raylib.h"
 
 using namespace std;
 
@@ -9,8 +8,7 @@ Window::Window() {
     camera = {0};
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
     // camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
-    camera.offset =
-        (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
+    camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
     camera.rotation = 0.0f;
     camera.zoom = 1.0f;
 
@@ -35,17 +33,8 @@ void Window::Update() {
         if (IsKeyPressed(KEY_SPACE)) {
             EnPause = !EnPause;
         }
-        if (IsKeyDown(KEY_RIGHT))
-            camera.target.x += 10;
-        if (IsKeyDown(KEY_LEFT))
-            camera.target.x -= 10;
-        if (IsKeyDown(KEY_UP))
-            camera.target.y -= 10;
-        if (IsKeyDown(KEY_DOWN))
-            camera.target.y += 10;
 
-        camera.zoom =
-            expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f));
+        MoveCam();
 
         BeginDrawing();
         BeginMode2D(camera);
@@ -65,4 +54,28 @@ void Window::Update() {
         EndMode2D();
         EndDrawing();
     }
+}
+
+void Window::MoveCam() {
+    Vector2 Deplacement = {0, 0};
+    if (IsKeyDown(KEY_RIGHT))
+        Deplacement.x = 1;
+    if (IsKeyDown(KEY_LEFT))
+        Deplacement.x = -1;
+    if (IsKeyDown(KEY_UP))
+        Deplacement.y = -1;
+    if (IsKeyDown(KEY_DOWN))
+        Deplacement.y = 1;
+
+    // En diagonale, la caméra irait plus vite sans ça
+    float Norme = sqrt(Deplacement.x * Deplacement.x + Deplacement.y * Deplacement.y);
+    if (Norme != 0) {
+        Deplacement.x /= Norme;
+        Deplacement.y /= Norme;
+    }
+
+    camera.target.x += Deplacement.x * 10;
+    camera.target.y += Deplacement.y * 10;
+
+    camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f));
 }
