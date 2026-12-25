@@ -18,6 +18,17 @@ class Corps {
     void SetG(const double G);
 
     std::string GetName();
+    Vector2 GetPos() {
+      return (Vector2){(float)_x, (float)_y};
+    }
+
+    double GetMasse() {
+      return _masse;
+    }
+
+    unsigned GetRayon() {
+      return _rayon;
+    }
 
     double _x;
     double _y;

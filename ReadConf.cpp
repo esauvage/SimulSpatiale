@@ -2,8 +2,10 @@
 #include <sstream>
 #include <map>
 #include <variant>
+#include "include/json.hpp"
 
 using namespace std;
+using nlohmann::json;
 
 vector<string> FileReader::Split(string str, char delimiter) {
     stringstream ss(str);
@@ -19,10 +21,52 @@ vector<string> FileReader::Split(string str, char delimiter) {
 
 FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
     vector<Corps> corps;
-    vector<string> lignes;
-    string data;
+    /*vector<string> lignes;
+    string data;*/
 
-    ifstream ConfFile(filename);
+    ifstream f(filename + ".json");
+    json JsonData = json::parse(f);
+    f.close();
+
+    ReturnValue rv = {{}, 6.67430e-11};
+    rv.G = JsonData["G"];
+
+    auto o = JsonData["corps"];
+
+    for (json::iterator it = o.begin(); it != o.end(); ++it) {
+        Corps c;
+        auto j = it.value();
+        
+        Color Couleur;
+        if (j["couleur"] == "red") Couleur = RED;
+        else if (j["Couleur"] == "orange") Couleur = ORANGE;
+        else if (j["Couleur"] == "yellow") Couleur = YELLOW;
+        else if (j["Couleur"] == "green") Couleur = GREEN;
+        else if (j["Couleur"] == "blue") Couleur = BLUE;
+        else if (j["Couleur"] == "purple") Couleur = PURPLE;
+        else if (j["Couleur"] == "pink") Couleur = PINK;
+        else if (j["Couleur"] == "brown") Couleur = BROWN;
+        else if (j["Couleur"] == "white") Couleur = WHITE;
+        else if (j["Couleur"] == "gray") Couleur = GRAY;
+        else Couleur = RED;
+
+        c.Init(j["Position"]["x"], j["Position"]["y"], j["Masse"], j["Rayon"], {0.0, 0.0}, Couleur, j["Nom"]);
+
+        if (j["CorpsRef"] != "Aucun") {
+            for (auto &co : corps) {
+                if (j["CorpsRef"] == co.GetName()) {
+                    c.SetVitesse(co);
+                    break;
+                }
+            }
+        }
+        
+        cout << "Création d'un corps avec un nom " << c.GetName() << " rayon : " << c.GetRayon() << " Masse : " << c.GetMasse() << " Pos.x : " << c.GetPos().x << " Pos.y : " << c.GetPos().y << endl;
+        corps.push_back(c);
+    }
+    rv.corps = corps;
+
+    /*ifstream ConfFile(filename);
 
     ReturnValue rv = {{}, 6.67430e-11};
 
@@ -34,9 +78,6 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
 
     int IndexLine = 0;
     for (auto &ligne : lignes) {
-        /*
-        Récupérer en premier la constance gravitationnelle
-        */
         if (IndexLine == 0) {
             auto args = Split(ligne, '=');
             try {
@@ -130,5 +171,6 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
     // cout << corps.size() << endl;
     rv.corps = corps;
 
+    return rv;*/
     return rv;
 }
