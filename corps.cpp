@@ -97,9 +97,7 @@ void Corps::Draw() {
 
 void Corps::SetVitesse(Corps CorpsRef) {
 
-    double vOrbitale = sqrt((G * CorpsRef._masse) /
-                            sqrt((Pos[0] - CorpsRef.GetPos()[0]) * (Pos[0] - CorpsRef.GetPos()[0]) +
-                                 (Pos[1] - CorpsRef.GetPos()[1]) * (Pos[01] - CorpsRef.GetPos()[1])));
+    double vOrbitale = sqrt((G * CorpsRef._masse) / (Pos - CorpsRef.GetPos()).Norme());
 
     if (Pos[0] <= CorpsRef.GetPos()[0])
         v[1] = -vOrbitale;
