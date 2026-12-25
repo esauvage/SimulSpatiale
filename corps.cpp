@@ -13,6 +13,9 @@ void Corps::Init(const double x, const double y, const double masse,
     _x = x;
     _y = y;
 
+    Pos.push(_x);
+    Pos.push(_y);
+
     _masse = masse;
     _rayon = rayon;
     _couleur = couleur;
@@ -46,18 +49,20 @@ Corps Corps::Update(vector<Corps> &corps) {
             continue;
         }
 
-        vector<double> u;
-        u.resize(2);
-        u[0] = co._x - _x;
-        u[1] = co._y - _y;
+        Vecteur<double> u = co.Pos - Pos;
+        // u.resize(2);
+        // u[0] = co._x - _x;
+        // u[1] = co._y - _y;
 
-        double distance = sqrt(u[0] * u[0] + u[1] * u[1]);
-
+        std::cout << co.GetName() << " : " << u.Norme() << std::endl;
+        // u /= u.Norme();
+        
+        auto distance = sqrt(u[0] * u[0] + u[1] * u[1]);
         // Pour mettre le vecteur sur 1
         u[0] = u[0] / distance;
         u[1] = u[1] / distance;
 
-        auto s = (G * _masse * co._masse) / (distance * distance);
+        auto s = (G * _masse * co._masse) / (u.Norme() * u.Norme());
 
         // Le vecteur de la force gravitationnelle
         vector<double> F;
@@ -76,15 +81,15 @@ Corps Corps::Update(vector<Corps> &corps) {
     a[1] = sommeForce[1] / _masse;
 
     // dt = GetFrameTime();
-    dt = 100000;
+    dt = 10000;
     // dt = 3600;
     // dt = 5000;
 
     v[0] += a[0] * dt;
     v[1] += a[1] * dt;
 
-    // cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
-    // cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
+    cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
+    cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
 
     int i = 0;
     while (trajectoire.size() > 2000) {
@@ -102,6 +107,9 @@ Corps Corps::Move() {
 
     _x += v[0] * dt;
     _y += v[1] * dt;
+
+    Pos[0] = _x;
+    Pos[1] = _y;
 
     trajectoire.push_back({});
     trajectoire.back().push_back(_x);

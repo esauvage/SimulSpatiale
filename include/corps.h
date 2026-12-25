@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
+#include "vecteur.h"
 #include "raylib.h"
 
 class Corps {
@@ -34,6 +34,8 @@ class Corps {
     double _y;
 
   private:
+    Vecteur<double> Pos;
+
     double _masse;
     unsigned _rayon;
 
@@ -44,7 +46,7 @@ class Corps {
     Color _couleur;
     std::string _nom;
 
-    std::vector<Corps *> *_corps;
+    // std::vector<Corps *> *_corps;
 
     std::vector<double> v;
     std::vector<std::vector<int>> trajectoire;
