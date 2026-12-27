@@ -1,14 +1,13 @@
 #include "include/corps.h"
+//On va utiliser une fonction de solveur pour intégrer accélération, vitesse, etc.
+#include "solveur.h"
 #include <cmath>
-#include <cstdlib>
-#include <ctime>
 
 using namespace std;
 
 void Corps::Init(const double x, const double y, const double masse,
                  const unsigned rayon, Vecteur<double> VitesseInitiale,
                  const Color couleur, const string nom) {
-    srand(time(NULL));
 
     Pos.push(x);
     Pos.push(y);
@@ -24,7 +23,7 @@ void Corps::Init(const double x, const double y, const double masse,
 
     v = VitesseInitiale;
 
-    dt = 100000;
+	dt = 8;
 
     LargeurPolice = MeasureText(nom.c_str(), 20);
 }
@@ -36,8 +35,7 @@ Corps Corps::Update(vector<Corps> &corps) {
             continue;
         }
 
-        Vecteur<double> u = co.Pos - Pos;
-        
+        Vecteur<double> u = co.Pos - Pos;        
         auto distance = u.Norme();
         // Pour mettre le vecteur sur 1
         if (distance != 0)
@@ -52,39 +50,48 @@ Corps Corps::Update(vector<Corps> &corps) {
     }
 
     // Le vecteur de l'accélération
-    auto a = sommeForce / _masse;
-
-    v += a * dt;
+	auto a = sommeForce / _masse;
+	const auto increment = RungeKutta(a, dt);
+	/// Ce code commenté est un point de départ pour avoir un dt variable.///
+	// const auto erreur = increment.Norme()/v.Norme();
+	// if (erreur < 0.1) {
+	// 	dt *= 2.;//dt * 0.1/erreur * 0.9;
+	// }
+	// if (erreur > 0.1) {
+	// 	dt /= 2.;//dt * 0.1/erreur * 0.9;
+	// }
+	// if ((erreur < 0.1) || !isfinite(erreur)) {
+		v += increment;
+	// } else {
+//		Update(corps);
+	// }
 
     // cout << _nom << " : pos : (" << _x << "; " << _y << ")" << endl;
     // cout << _nom << " : vitesse : (" << v[0] << "; " << v[1] << ")" << endl;
-
-    int i = 0;
-    while (trajectoire.size() > 2000) {
-        trajectoire.remove(i);
-        i++;
-    }
 
     return *this;
 }
 
 Corps Corps::Move() {
-    if (_nom == "Soleil") {
-        return *this;
-    }
+	if (_nom == "Soleil") {
+		return *this;
+	}
 
-    Pos += v * dt;
+	Pos += RungeKutta(v, dt);
 
-    trajectoire.push(Pos);
+	trajectoire.push_back(Vector2(Pos[0], Pos[1]));
+	while (trajectoire.size() > 2000) {
+		trajectoire.erase(trajectoire.begin());
+	}
 
     return *this;
 }
 
 void Corps::Draw() {
-    int size = trajectoire.size();
-    for (int i = 0; i < size; i++) {
-        DrawCircle((float)trajectoire[i][0], (float)trajectoire[i][1], 1, WHITE);
-    }
+//    int size = trajectoire.size();
+  //  for (int i = 0; i < size; i++) {
+		DrawSplineLinear(trajectoire.data(), trajectoire.size(), 1, WHITE);
+//    }
 
     DrawCircle(Pos[0], Pos[1], _rayon, _couleur);
     DrawText(_nom.c_str(), (int)(Pos[0]) - LargeurPolice / 2, Pos[1] + _rayon + 10, 20, WHITE);
@@ -103,7 +110,7 @@ void Corps::SetVitesse(Corps CorpsRef) {
     v += CorpsRef.v;
 }
 
-string Corps::GetName() {
+string Corps::GetName() const {
     return _nom;
 }
 

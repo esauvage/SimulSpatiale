@@ -4,6 +4,9 @@
 using namespace std;
 
 Window::Window() {
+	//On initialise le générateur aléatoire ici pour toute la simu :
+	srand(time(NULL));
+
     InitWindow(Largeur, Hauteur, Titre);
     camera = {0};
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
@@ -73,6 +76,11 @@ void Window::MoveCam() {
         Deplacement.y = -1;
     if (IsKeyDown(KEY_DOWN))
         Deplacement.y = 1;
+	auto zoom = 0;
+	if (IsKeyDown(KEY_PAGE_DOWN))
+		zoom = 1;
+	if (IsKeyDown(KEY_PAGE_DOWN))
+		zoom = -1;
 
     // En diagonale, la caméra irait plus vite sans ça
     float Norme = sqrt(Deplacement.x * Deplacement.x + Deplacement.y * Deplacement.y);
@@ -84,7 +92,7 @@ void Window::MoveCam() {
     camera.target.x += Deplacement.x * 10;
     camera.target.y += Deplacement.y * 10;
 
-    camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f));
+	camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f)) + zoom * 0.1f;
 }
 
 void Window::UpdateDt() {

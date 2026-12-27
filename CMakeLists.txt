@@ -6,13 +6,15 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(SimulSpatiale main.cpp
-    window.h window.cpp
-    ReadConf.cpp main.cpp corps.h corps.cpp conf.sconf ReadConf.h)
+    window.cpp
+    ReadConf.cpp main.cpp corps.cpp
+    include/window.h include/vecteur.h include/json.hpp include/corps.h include/ReadConf.h include/rlgl.h include/raymath.h include/raylib.h
+    solveur.h)
 
 include(GNUInstallDirs)
 
 # link_directories("C:/Users/PC/Programmation/C-C++/Github/SimulSpatiale/lib")
-target_link_libraries(SimulSpatiale raylib)
+target_link_libraries(SimulSpatiale PRIVATE raylib)
 install(TARGETS SimulSpatiale
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

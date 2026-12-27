@@ -17,16 +17,16 @@ class Corps {
     void SetVitesse(Corps CorpsRef);
     void SetG(const double G);
 
-    std::string GetName();
-    Vecteur<double> GetPos() {
+	std::string GetName() const;
+	Vecteur<double> GetPos() const {
       return Pos;
     }
 
-    double GetMasse() {
+	double GetMasse() const {
       return _masse;
     }
 
-    unsigned GetRayon() {
+	unsigned GetRayon() const {
       return _rayon;
     }
 
@@ -42,13 +42,13 @@ class Corps {
 
     double G;
 
-    int dt;
+	double dt;//le pas de temps est par corps et en double, car il va évoluer.
 
     Color _couleur;
     std::string _nom;
 
     Vecteur<double> v;
-    Vecteur<Vecteur<double>> trajectoire;
+	std::vector<Vector2> trajectoire;
 
     int LargeurPolice;
     int i = 0;

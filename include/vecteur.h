@@ -15,7 +15,7 @@ public:
         Valeurs = a.GetValeurs();
     }
 
-    Vecteur<T> operator + (Vecteur<T> a) {
+	Vecteur<T> operator + (const Vecteur<T> a) const {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
             c.push_back(a.GetValeurs()[i] + Valeurs[i]);
@@ -26,7 +26,7 @@ public:
         return v;
     }
 
-    Vecteur<T> operator - (Vecteur<T> a) {
+	Vecteur<T> operator - (const Vecteur<T> a) const {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
             c.push_back(Valeurs[i] - a.GetValeurs()[i]);
@@ -37,25 +37,25 @@ public:
         return v;
     }
 
-    Vecteur<T> operator * (T a) {
+	Vecteur<T> operator * (T a) const {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
             c.push_back(a * Valeurs[i]);
         }
 
-        Vecteur<T> v;
-        v.SetValeurs(c);
+		Vecteur<T> v;
+		v.SetValeurs(c);
         return v;
     }
 
-    Vecteur<T> operator / (T a) {
+	Vecteur<T> operator / (T a) const {
         std::vector<T> c;
         for (int i = 0; i < Valeurs.size(); i++) {
             c.push_back(Valeurs[i] / a);
         }
 
-        Vecteur<T> v;
-        v.SetValeurs(c);
+		Vecteur<T> v;
+		v.SetValeurs(c);
         return v;
     }
 
@@ -65,7 +65,7 @@ public:
         }
     }
 
-    void operator += (Vecteur<T> a) {
+	void operator += (const Vecteur<T> a) {
         *this = *this + a;
     }
 
@@ -77,7 +77,7 @@ public:
         Valeurs.push_back(a);
     }
 
-    T Norme() {
+	T Norme() const {
         T s = 0;
         for (auto &c : Valeurs) {
             s += c * c;
@@ -85,7 +85,7 @@ public:
         return sqrt(s);
     }
 
-    std::vector<T> GetValeurs() {
+	const std::vector<T> &GetValeurs() const {
         return Valeurs;
     }
 
@@ -93,7 +93,7 @@ public:
         Valeurs = v;
     }
 
-    ssize_t size() {
+	ssize_t size() const {
         return Valeurs.size();
     }
 
@@ -103,5 +103,22 @@ public:
 private:
     std::vector<T> Valeurs;
 };
+
+template <typename T>
+Vecteur<T> operator * (Vecteur<T>a, T b) {
+	std::vector<T> c;
+	for (int i = 0; i < a.GetValeurs().size(); i++) {
+		c.push_back(b * a[i]);
+	}
+
+	Vecteur<T> v;
+	v.SetValeurs(c);
+	return v;
+}
+
+template <typename T>
+Vecteur<T> operator * (T a, Vecteur<T>b) {
+	return b * a;
+}
 
 #endif

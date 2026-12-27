@@ -16,10 +16,10 @@ class Window {
 
   private:
     Camera2D camera;
-    FileReader freader;
-	  std::vector<Corps> corps;
+	FileReader freader;
+	std::vector<Corps> corps;
 
-    int dt = 100000;
+	int dt = 8;
 
     void MoveCam();
     void UpdateDt();
