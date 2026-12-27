@@ -5,12 +5,12 @@
 
 using namespace std;
 
-void Corps::Init(const double x, const double y, const double masse,
+void Corps::Init(const Vecteur <double> &pos, const double masse,
                  const unsigned rayon, Vecteur<double> VitesseInitiale,
                  const Color couleur, const string nom) {
-
-    Pos.push(x);
-    Pos.push(y);
+	_etatCourant.setPosition(pos);
+	_etatCourant.setVitesse(VitesseInitiale);
+	_etatSuivant = _etatCourant;
 
     _masse = masse;
     _rayon = rayon;
@@ -21,21 +21,19 @@ void Corps::Init(const double x, const double y, const double masse,
     // G est par défaut à cette valeur, mais peut être modifiée via la classe FileReader
     G = 6.67430e-11;
 
-    v = VitesseInitiale;
-
 	dt = 8;
-
     LargeurPolice = MeasureText(nom.c_str(), 20);
 }
 
-Corps Corps::Update(vector<Corps> &corps) {
+Corps Corps::Update(vector<Corps> &corps, double dt) {
+	_etatCourant = _etatSuivant;
     Vecteur<double> sommeForce({0, 0});
-    for (auto co : corps) {
+	for (auto &co : corps) {
         if (co._nom == _nom) {
             continue;
         }
 
-        Vecteur<double> u = co.Pos - Pos;        
+		Vecteur<double> u = co.GetPos() - GetPos();
         auto distance = u.Norme();
         // Pour mettre le vecteur sur 1
         if (distance != 0)
@@ -51,7 +49,8 @@ Corps Corps::Update(vector<Corps> &corps) {
 
     // Le vecteur de l'accélération
 	auto a = sommeForce / _masse;
-	const auto increment = RungeKutta(a, dt);
+	_etatSuivant.setAcceleration(a);
+	const auto increment = RungeKutta(a, this->dt);
 	/// Ce code commenté est un point de départ pour avoir un dt variable.///
 	// const auto erreur = increment.Norme()/v.Norme();
 	// if (erreur < 0.1) {
@@ -61,7 +60,7 @@ Corps Corps::Update(vector<Corps> &corps) {
 	// 	dt /= 2.;//dt * 0.1/erreur * 0.9;
 	// }
 	// if ((erreur < 0.1) || !isfinite(erreur)) {
-		v += increment;
+	_etatSuivant.setVitesse(_etatCourant.vitesse() + increment);
 	// } else {
 //		Update(corps);
 	// }
@@ -77,9 +76,8 @@ Corps Corps::Move() {
 		return *this;
 	}
 
-	Pos += RungeKutta(v, dt);
-
-	trajectoire.push_back(Vector2(Pos[0], Pos[1]));
+	_etatSuivant.setPosition(_etatCourant.position() + RungeKutta(_etatSuivant.vitesse(), dt));
+	trajectoire.push_back(Vector2(GetPos()[0], GetPos()[1]));
 	while (trajectoire.size() > 2000) {
 		trajectoire.erase(trajectoire.begin());
 	}
@@ -88,26 +86,23 @@ Corps Corps::Move() {
 }
 
 void Corps::Draw() {
-//    int size = trajectoire.size();
-  //  for (int i = 0; i < size; i++) {
-		DrawSplineLinear(trajectoire.data(), trajectoire.size(), 1, WHITE);
-//    }
+	DrawSplineLinear(trajectoire.data(), trajectoire.size(), 1, WHITE);
 
-    DrawCircle(Pos[0], Pos[1], _rayon, _couleur);
-    DrawText(_nom.c_str(), (int)(Pos[0]) - LargeurPolice / 2, Pos[1] + _rayon + 10, 20, WHITE);
+	DrawCircle(GetPos()[0], GetPos()[1], _rayon, _couleur);
+	DrawText(_nom.c_str(), (int)(GetPos()[0]) - LargeurPolice / 2, GetPos()[1] + _rayon + 10, 20, WHITE);
 }
 
 void Corps::SetVitesse(Corps CorpsRef) {
-
-    double vOrbitale = sqrt((G * CorpsRef._masse) / (Pos - CorpsRef.GetPos()).Norme());
-
-    if (Pos[0] <= CorpsRef.GetPos()[0])
+	const double vOrbitale = sqrt((G * CorpsRef._masse) / (GetPos() - CorpsRef.GetPos()).Norme());
+	Vecteur<double> v({0, 0});
+	if (GetPos()[0] <= CorpsRef.GetPos()[0])
         v[1] = -vOrbitale;
     else {
         v[1] = vOrbitale;
     }
-
-    v += CorpsRef.v;
+	v+= CorpsRef.vitesse();
+	_etatCourant.setVitesse(v);
+	_etatSuivant.setVitesse(v);
 }
 
 string Corps::GetName() const {

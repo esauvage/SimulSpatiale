@@ -7,9 +7,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(SimulSpatiale main.cpp
     window.cpp
-    ReadConf.cpp main.cpp corps.cpp
+    ReadConf.cpp
+    corps.cpp
     include/window.h include/vecteur.h include/json.hpp include/corps.h include/ReadConf.h include/rlgl.h include/raymath.h include/raylib.h
-    solveur.h)
+    solveur.h
+    include/etat.h)
 
 include(GNUInstallDirs)
 

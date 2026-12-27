@@ -1,8 +1,8 @@
 #include "include/ReadConf.h"
 #include "include/vecteur.h"
 #include <sstream>
-#include <map>
-#include <variant>
+// #include <map>
+// #include <variant>
 #include "include/json.hpp"
 
 using namespace std;
@@ -51,7 +51,7 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
         else if (j["Couleur"] == "gray") Couleur = GRAY;
         else Couleur = RED;
 
-        c.Init(j["Position"]["x"], j["Position"]["y"], j["Masse"], j["Rayon"], Vecteur<double>({0.0, 0.0}), Couleur, j["Nom"]);
+		c.Init(Vecteur <double>({j["Position"]["x"], j["Position"]["y"]}), j["Masse"], j["Rayon"], Vecteur<double>({0.0, 0.0}), Couleur, j["Nom"]);
 
         if (j["CorpsRef"] != "Aucun") {
             for (auto &co : corps) {

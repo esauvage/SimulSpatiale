@@ -1,25 +1,25 @@
 #ifndef CORPS_H
 #define CORPS_H
 
-#include <iostream>
 #include <string>
-#include "vecteur.h"
+#include "etat.h"
 #include "raylib.h"
 
 class Corps {
   public:
-    void Init(const double x, const double y, const double masse,
+	void Init(const Vecteur <double> &pos, const double masse,
               const unsigned rayon, Vecteur<double> VitesseInitiale,
               const Color couleur, const std::string nom);
-    Corps Update(std::vector<Corps> &corps);
+	Corps Update(std::vector<Corps> &corps, double dt = -1);
     Corps Move();
     void Draw();
     void SetVitesse(Corps CorpsRef);
+	Vecteur<double> vitesse() const {return _etatSuivant.vitesse();}
     void SetG(const double G);
 
 	std::string GetName() const;
 	Vecteur<double> GetPos() const {
-      return Pos;
+	  return _etatSuivant.position();
     }
 
 	double GetMasse() const {
@@ -35,8 +35,6 @@ class Corps {
     }
 
   private:
-    Vecteur<double> Pos;
-
     double _masse;
     unsigned _rayon;
 
@@ -47,11 +45,11 @@ class Corps {
     Color _couleur;
     std::string _nom;
 
-    Vecteur<double> v;
 	std::vector<Vector2> trajectoire;
 
     int LargeurPolice;
-    int i = 0;
+	Etat<double> _etatCourant;
+	Etat<double> _etatSuivant;
 };
 
 #endif // CORPS_H
