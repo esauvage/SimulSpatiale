@@ -4,32 +4,32 @@
         {
             "Nom" : "Soleil",
             "Position" : {"x" : 0, "y" : 0},
-            "Masse" : 10000,
-            "Rayon" : 50,
+            "Masse" : 200000,
+            "Rayon" : 200,
             "Couleur" : "orange",
             "CorpsRef" : "Aucun"
         },
         {
             "Nom" : "Terre",
-            "Position" : {"x" : -500, "y" : 0},
-            "Masse" : 100,
-            "Rayon" : 4,
+            "Position" : {"x" : -1500, "y" : 0},
+            "Masse" : 600,
+            "Rayon" : 40,
             "Couleur" : "blue",
             "CorpsRef" : "Soleil"
         },
         {
             "Nom" : "Lune",
-            "Position" : {"x" : -510, "y" : 0},
-            "Masse" : 1,
-            "Rayon" : 2,
+            "Position" : {"x" : -1538, "y" : 0},
+            "Masse" : 7.35,
+            "Rayon" : 20,
             "Couleur" : "gray",
             "CorpsRef" : "Terre"
         },
         {
             "Nom" : "Mars",
-            "Position" : {"x" : -1500, "y" : 0},
-            "Masse" : 100,
-            "Rayon" : 3,
+            "Position" : {"x" : 2279, "y" : 0},
+            "Masse" : 64,
+            "Rayon" : 30,
             "Couleur" : "red",
             "CorpsRef" : "Soleil"
         }

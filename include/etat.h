@@ -28,6 +28,9 @@ public:
 	Vecteur<T> position() const	{
 		return _position;
 	}
+	T date() const {
+		return _date;
+	}
 
 private:
 	T _date;

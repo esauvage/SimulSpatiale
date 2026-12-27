@@ -1,1 +1,5 @@
 - Les collisions
+- Zoom par défaut sur l'ensemble de la scene.
+- S'attacher sur un corps.
+- Delta temps adaptatif.
+- Séparer le Delta Temps physique du delta temps rendu.

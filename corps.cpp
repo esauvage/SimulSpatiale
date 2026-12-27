@@ -21,12 +21,13 @@ void Corps::Init(const Vecteur <double> &pos, const double masse,
     // G est par défaut à cette valeur, mais peut être modifiée via la classe FileReader
     G = 6.67430e-11;
 
-	dt = 8;
+	dt = 7.5;
     LargeurPolice = MeasureText(nom.c_str(), 20);
 }
 
 Corps Corps::Update(vector<Corps> &corps, double dt) {
 	_etatCourant = _etatSuivant;
+	_etatSuivant.setDate(_etatCourant.date() + dt);
     Vecteur<double> sommeForce({0, 0});
 	for (auto &co : corps) {
         if (co._nom == _nom) {
@@ -72,10 +73,6 @@ Corps Corps::Update(vector<Corps> &corps, double dt) {
 }
 
 Corps Corps::Move() {
-	if (_nom == "Soleil") {
-		return *this;
-	}
-
 	_etatSuivant.setPosition(_etatCourant.position() + RungeKutta(_etatSuivant.vitesse(), dt));
 	trajectoire.push_back(Vector2(GetPos()[0], GetPos()[1]));
 	while (trajectoire.size() > 2000) {
@@ -86,7 +83,7 @@ Corps Corps::Move() {
 }
 
 void Corps::Draw() {
-	DrawSplineLinear(trajectoire.data(), trajectoire.size(), 1, WHITE);
+	DrawSplineLinear(trajectoire.data(), trajectoire.size(), 3, _couleur);
 
 	DrawCircle(GetPos()[0], GetPos()[1], _rayon, _couleur);
 	DrawText(_nom.c_str(), (int)(GetPos()[0]) - LargeurPolice / 2, GetPos()[1] + _rayon + 10, 20, WHITE);

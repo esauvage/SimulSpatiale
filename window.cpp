@@ -12,7 +12,7 @@ Window::Window() {
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
     camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
     camera.rotation = 0.0f;
-    camera.zoom = 1.0f;
+	camera.zoom = 0.1;
 
     FileReader f;
     FileReader::ReturnValue ReturnValue = f.GetCorpsFromFile("conf.sconf");
@@ -76,11 +76,10 @@ void Window::MoveCam() {
         Deplacement.y = -1;
     if (IsKeyDown(KEY_DOWN))
         Deplacement.y = 1;
-	auto zoom = 0;
 	if (IsKeyDown(KEY_PAGE_DOWN))
-		zoom = 1;
-	if (IsKeyDown(KEY_PAGE_DOWN))
-		zoom = -1;
+		camera.zoom *= 1.1;
+	if (IsKeyDown(KEY_PAGE_UP))
+		camera.zoom *= 0.9;
 
     // En diagonale, la caméra irait plus vite sans ça
     float Norme = sqrt(Deplacement.x * Deplacement.x + Deplacement.y * Deplacement.y);
@@ -92,13 +91,13 @@ void Window::MoveCam() {
     camera.target.x += Deplacement.x * 10;
     camera.target.y += Deplacement.y * 10;
 
-	camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f)) + zoom * 0.1f;
+	camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove() * 0.1f));
 }
 
 void Window::UpdateDt() {
     if (IsKeyPressed(KEY_O)) {
         if (dt > 0) {
-            dt += 1000;
+			dt += 1;
 
             for (auto &c : corps) {
                 c.SetDt(dt);
@@ -107,7 +106,7 @@ void Window::UpdateDt() {
     }
     else if (IsKeyPressed(KEY_L)) {
         if (dt > 0) {
-            dt -= 1000;
+			dt -= 1;
     
             for (auto &c : corps) {
                 c.SetDt(dt);
