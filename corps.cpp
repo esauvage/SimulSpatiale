@@ -17,41 +17,14 @@ void Corps::Init(const Vecteur <double> &pos, const double masse,
     _couleur = couleur;
     _nom = nom;
 
-    // Bon, on va dire qu'on est en mètre et qu'on utilise des kilogrammes
-    // G est par défaut à cette valeur, mais peut être modifiée via la classe FileReader
-    G = 6.67430e-11;
-
-	dt = 7.5;
+	dt = 6;
     LargeurPolice = MeasureText(nom.c_str(), 20);
 }
 
-Corps Corps::Update(vector<Corps> &corps, double dt) {
+Corps Corps::Update(double dt) {
 	_etatCourant = _etatSuivant;
 	_etatSuivant.setDate(_etatCourant.date() + dt);
-    Vecteur<double> sommeForce({0, 0});
-	for (auto &co : corps) {
-        if (co._nom == _nom) {
-            continue;
-        }
-
-		Vecteur<double> u = co.GetPos() - GetPos();
-        auto distance = u.Norme();
-        // Pour mettre le vecteur sur 1
-        if (distance != 0)
-            u /= distance;
-
-        auto s = (G * _masse * co._masse) / (distance * distance);
-
-        // Le vecteur de la force gravitationnelle
-        auto F = u * s;
-
-        sommeForce += F;
-    }
-
-    // Le vecteur de l'accélération
-	auto a = sommeForce / _masse;
-	_etatSuivant.setAcceleration(a);
-	const auto increment = RungeKutta(a, this->dt);
+	const auto increment = RungeKutta(_etatCourant.acceleration(), this->dt);
 	/// Ce code commenté est un point de départ pour avoir un dt variable.///
 	// const auto erreur = increment.Norme()/v.Norme();
 	// if (erreur < 0.1) {
@@ -89,7 +62,7 @@ void Corps::Draw() {
 	DrawText(_nom.c_str(), (int)(GetPos()[0]) - LargeurPolice / 2, GetPos()[1] + _rayon + 10, 20, WHITE);
 }
 
-void Corps::SetVitesse(Corps CorpsRef) {
+void Corps::SetVitesse(Corps CorpsRef, double G) {
 	const double vOrbitale = sqrt((G * CorpsRef._masse) / (GetPos() - CorpsRef.GetPos()).Norme());
 	Vecteur<double> v({0, 0});
 	if (GetPos()[0] <= CorpsRef.GetPos()[0])
@@ -106,6 +79,8 @@ string Corps::GetName() const {
     return _nom;
 }
 
-void Corps::SetG(const double G) {
-    this->G = G;
+void Corps::setAcceleration(const Vecteur<double> &v)
+{
+	_etatCourant.setAcceleration(v); //Il y en a un de trop... TODO
+	_etatSuivant.setAcceleration(v);
 }

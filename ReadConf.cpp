@@ -1,8 +1,8 @@
 #include "include/ReadConf.h"
 #include "include/vecteur.h"
 #include <sstream>
-// #include <map>
-// #include <variant>
+#include <fstream>
+#include <iostream>
 #include "include/json.hpp"
 
 using namespace std;
@@ -20,7 +20,7 @@ vector<string> FileReader::Split(string str, char delimiter) {
     return result;
 }
 
-FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
+FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename, double G) {
     vector<Corps> corps;
     /*vector<string> lignes;
     string data;*/
@@ -29,7 +29,7 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
     json JsonData = json::parse(f);
     f.close();
 
-    ReturnValue rv = {{}, 6.67430e-11};
+	ReturnValue rv = {{}, G};
     rv.G = JsonData["G"];
 
     auto o = JsonData["corps"];
@@ -56,7 +56,7 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename) {
         if (j["CorpsRef"] != "Aucun") {
             for (auto &co : corps) {
                 if (j["CorpsRef"] == co.GetName()) {
-                    c.SetVitesse(co);
+					c.SetVitesse(co, rv.G);
                     break;
                 }
             }

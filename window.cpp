@@ -1,5 +1,7 @@
 #include "include/window.h"
 #include <cmath>
+#include <iostream>
+#include "moteur.h"
 
 using namespace std;
 
@@ -10,17 +12,14 @@ Window::Window() {
     InitWindow(Largeur, Hauteur, Titre);
     camera = {0};
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
-    camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
+	camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
     camera.rotation = 0.0f;
 	camera.zoom = 0.1;
 
     FileReader f;
-    FileReader::ReturnValue ReturnValue = f.GetCorpsFromFile("conf.sconf");
+	FileReader::ReturnValue ReturnValue = f.GetCorpsFromFile("conf.sconf", _moteur.G());
     corps = ReturnValue.corps;
-
-    for (auto &c : corps) {
-        c.SetG(ReturnValue.G);
-    }
+	_moteur.setG(ReturnValue.G);
 }
 
 Window::~Window() { CloseWindow(); }
@@ -28,12 +27,6 @@ Window::~Window() { CloseWindow(); }
 void Window::Update() {
 	cout << "Taille du vecteur corps : " << corps.size() << endl;
     SetTargetFPS(60);
-
-	for (int c = 0; c < corps.size(); c++)
-		corps[c] = corps[c].Update(corps);
-
-	for (int c = 0; c < corps.size(); c++)
-		corps[c] = corps[c].Move();
 
     bool EnPause = false;
 
@@ -49,14 +42,16 @@ void Window::Update() {
         ClearBackground(BLACK);
         BeginMode2D(camera);
 
-		for (int c = 0; c < corps.size(); c++) {
-            if (!EnPause)
-				corps[c] = corps[c].Update(corps);
-        }
+		//Simulation des forces
+		if (!EnPause) {
+			_moteur.gravite(corps);
+		}
 
 		for (int c = 0; c < corps.size(); c++) {
-            if (!EnPause)
+			if (!EnPause) {
+				corps[c] = corps[c].Update(dt);
 				corps[c] = corps[c].Move();
+			}
 			corps[c].Draw();
         }
 

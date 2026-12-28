@@ -1,5 +1,5 @@
 #include "ReadConf.h"
-#include "corps.h"
+#include "../moteur.h"
 #include "raylib.h"
 #include <vector>
 
@@ -18,6 +18,7 @@ class Window {
     Camera2D camera;
 	FileReader freader;
 	std::vector<Corps> corps;
+	Moteur _moteur;
 
 	int dt = 8;
 

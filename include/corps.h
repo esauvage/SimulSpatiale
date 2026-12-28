@@ -10,12 +10,11 @@ class Corps {
 	void Init(const Vecteur <double> &pos, const double masse,
               const unsigned rayon, Vecteur<double> VitesseInitiale,
               const Color couleur, const std::string nom);
-	Corps Update(std::vector<Corps> &corps, double dt = -1);
+	Corps Update(double dt = -1);
     Corps Move();
     void Draw();
-    void SetVitesse(Corps CorpsRef);
+	void SetVitesse(Corps CorpsRef, double G);
 	Vecteur<double> vitesse() const {return _etatSuivant.vitesse();}
-    void SetG(const double G);
 
 	std::string GetName() const;
 	Vecteur<double> GetPos() const {
@@ -34,11 +33,11 @@ class Corps {
       this->dt = dt;
     }
 
+	void setAcceleration(const Vecteur <double> & v);
+
   private:
     double _masse;
     unsigned _rayon;
-
-    double G;
 
 	double dt;//le pas de temps est par corps et en double, car il va évoluer.
 

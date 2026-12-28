@@ -2,8 +2,6 @@
 #define READ_CONF_H
 
 #include "corps.h"
-#include <fstream>
-#include <iostream>
 #include <string>
 #include <vector>
 
@@ -17,7 +15,7 @@ public:
     double G;
   } ReturnValue;
 
-  ReturnValue GetCorpsFromFile(std::string filename);
+  ReturnValue GetCorpsFromFile(std::string filename, double G);
 };
 
 #endif // READ_CONF_H
