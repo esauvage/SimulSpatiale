@@ -20,6 +20,7 @@ public:
 	 */
 	double G() const {return _G;}
 	void setG(double val) { _G = val; }
+	bool collisionne(const Corps &a, const Corps &b);
 private:
 	// Bon, on va dire qu'on est en mètres et qu'on utilise des kilogrammes
 	// G est par défaut à cette valeur, mais peut être modifiée via la classe FileReader

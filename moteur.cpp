@@ -30,3 +30,11 @@ void Moteur::gravite(std::vector<Corps> &corps)
 		c.setAcceleration(a);
 	}
 }
+
+bool Moteur::collisionne(const Corps &a, const Corps &b)
+{
+	auto distance = (b.GetPos()-a.GetPos()).Norme();
+	if (distance < b.GetRayon() + a.GetRayon())
+		return true;
+	return false;
+}
