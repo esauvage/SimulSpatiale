@@ -1,0 +1,21 @@
+{
+    "G" : 6.67430e-11,
+    "corps" : [
+        {
+            "Nom" : "Boum1",
+            "Position" : [0, 0],
+            "Masse" : 200,
+            "Rayon" : 40,
+            "Couleur" : "orange",
+            "CorpsRef" : "Aucun"
+        },
+        {
+            "Nom" : "Boum2",
+            "Position" : [-150, 0],
+            "Masse" : 200,
+            "Rayon" : 40,
+            "Couleur" : "blue",
+            "CorpsRef" : "Aucun"
+        }
+    ]
+}
