@@ -54,6 +54,7 @@ void Window::Update() {
 			}
 			corps[c].Draw();
         }
+		_moteur.gereCollisions(corps);
 
         EndMode2D();
         DrawDt();

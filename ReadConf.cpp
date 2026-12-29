@@ -20,6 +20,10 @@ vector<string> FileReader::Split(string str, char delimiter) {
     return result;
 }
 
+//Pour nous éviter de chercher des couleurs avec des if
+map<string, Color> mapNomCouleur{{"red", RED}, {"orange", ORANGE}, {"yellow", YELLOW}, {"green", GREEN}, {"blue", BLUE}, {"purple", PURPLE}, {"pink", PINK},
+	{"brown", BROWN}, {"white", WHITE}, {"gray", GRAY}};
+
 FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename, double G) {
     vector<Corps> corps;
     /*vector<string> lignes;
@@ -38,20 +42,9 @@ FileReader::ReturnValue FileReader::GetCorpsFromFile(string filename, double G) 
         Corps c;
         auto j = it.value();
         
-        Color Couleur;
-        if (j["couleur"] == "red") Couleur = RED;
-        else if (j["Couleur"] == "orange") Couleur = ORANGE;
-        else if (j["Couleur"] == "yellow") Couleur = YELLOW;
-        else if (j["Couleur"] == "green") Couleur = GREEN;
-        else if (j["Couleur"] == "blue") Couleur = BLUE;
-        else if (j["Couleur"] == "purple") Couleur = PURPLE;
-        else if (j["Couleur"] == "pink") Couleur = PINK;
-        else if (j["Couleur"] == "brown") Couleur = BROWN;
-        else if (j["Couleur"] == "white") Couleur = WHITE;
-        else if (j["Couleur"] == "gray") Couleur = GRAY;
-        else Couleur = RED;
+		Color Couleur = mapNomCouleur.contains(j["Couleur"]) ? mapNomCouleur[j["Couleur"]] : RED;
 
-		c.Init(Vecteur <double>({j["Position"]["x"], j["Position"]["y"]}), j["Masse"], j["Rayon"], Vecteur<double>({0.0, 0.0}), Couleur, j["Nom"]);
+		c.Init(Vecteur <double>(j["Position"].get<vector<double>>()), j["Masse"], j["Rayon"], Vecteur<double>({0.0, 0.0}), Couleur, j["Nom"]);
 
         if (j["CorpsRef"] != "Aucun") {
             for (auto &co : corps) {

@@ -15,7 +15,7 @@ class Corps {
     void Draw();
 	void SetVitesse(Corps CorpsRef, double G);
 	Vecteur<double> vitesse() const {return _etatSuivant.vitesse();}
-
+	void setVitesse(const Vecteur<double>&v) {_etatSuivant.setVitesse(v);}
 	std::string GetName() const;
 	Vecteur<double> GetPos() const {
 	  return _etatSuivant.position();

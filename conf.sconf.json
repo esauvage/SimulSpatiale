@@ -3,7 +3,7 @@
     "corps" : [
         {
             "Nom" : "Soleil",
-            "Position" : {"x" : 0, "y" : 0},
+            "Position" : [0, 0],
             "Masse" : 200000,
             "Rayon" : 200,
             "Couleur" : "orange",
@@ -11,7 +11,7 @@
         },
         {
             "Nom" : "Terre",
-            "Position" : {"x" : -1500, "y" : 0},
+            "Position" : [-1500, 0],
             "Masse" : 600,
             "Rayon" : 40,
             "Couleur" : "blue",
@@ -19,7 +19,7 @@
         },
         {
             "Nom" : "Lune",
-            "Position" : {"x" : -1538, "y" : 0},
+            "Position" : [-1538, 0],
             "Masse" : 7.35,
             "Rayon" : 20,
             "Couleur" : "gray",
@@ -27,7 +27,7 @@
         },
         {
             "Nom" : "Mars",
-            "Position" : {"x" : 2279, "y" : 0},
+            "Position" : [2279, 0],
             "Masse" : 64,
             "Rayon" : 30,
             "Couleur" : "red",

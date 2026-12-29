@@ -20,6 +20,7 @@ public:
 	 */
 	double G() const {return _G;}
 	void setG(double val) { _G = val; }
+	void gereCollisions(std::vector<Corps> &corps);
 	bool collisionne(const Corps &a, const Corps &b);
 private:
 	// Bon, on va dire qu'on est en mètres et qu'on utilise des kilogrammes
