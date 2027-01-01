@@ -1,8 +1,28 @@
 #ifndef VECTEUR_H
 #define VECTEUR_H
 
+#include <string>
 #include <vector>
 #include <cmath>
+#include <exception>
+
+//On crée une exception à nous, parce que les vecteurs, des fois, on ne sait pas gérer
+//Par exemple, quand on fait des opérations sur des vecteurs de tailles différentes
+class SizeMismatchException : public std::exception {
+private:
+	std::string message;
+public:
+
+	// Constructor accepting const char*
+	SizeMismatchException(const char* msg) :
+		message(msg) {}
+
+	// Override what() method, marked
+	// noexcept for modern C++
+	const char* what() const noexcept override {
+		return message.c_str();
+	}
+};
 
 template<typename T>
 class Vecteur {
@@ -100,6 +120,19 @@ public:
     void remove(ssize_t i) {
         Valeurs.erase(Valeurs.begin() + i);
     }
+
+	//Le produit scalaire
+	// https://fr.wikipedia.org/wiki/Produit_scalaire
+	T dot(Vecteur<T> &a) {
+		if (a.size() != Valeurs.size()) {
+			throw SizeMismatchException("Produit scalaire avec des vecteurs de tailles différentes.");
+		}
+		T result = 0;
+		for (auto i = 0; i < Valeurs.size(); ++i) {
+			result += Valeurs[i] * a[i];
+		}
+		return result;
+	}
 private:
     std::vector<T> Valeurs;
 };

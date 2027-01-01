@@ -14,7 +14,7 @@ Window::Window() {
     camera.target = (Vector2){(float)Largeur / 2, (float)Hauteur / 2};
 	camera.offset = (Vector2){GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f};
     camera.rotation = 0.0f;
-	camera.zoom = 0.1;
+	camera.zoom = 0.3;
 
     FileReader f;
 	FileReader::ReturnValue ReturnValue = f.GetCorpsFromFile("conf.sconf", _moteur.G());
